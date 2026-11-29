@@ -239,7 +239,7 @@ The total score of an alternative is calculated by multiplying the score of each
 
 | Criterion | Description | Rank | PRISM WPF | PRISM WPF notes | Catel | Catel notes |
 |---|---|---|---|---|---|---|
-| **Score** | | | **78** | | **55** | |
+| **Score** | | | **86** | | **55** | |
 |**Documentation**|How much information is available? How well is it written? Is it up-to-date? | 3 | 3 | excellently documented | 2 | partial (Stack Overflow); many base classes; property bag (Undo/Redo available); one-man show but fast reaction; huge community|
 | **GitHub Activity** | How fast are issues handled? How many issues can be found? How many people work on it? | 1 | 2 | 1 week ago, Issues taken care of | 3 | 1 day ago, Issues taken care of |
 | **GitHub fame** | How many people are interested in the framework? | 1 | 2 | 4.2k stars, 1.2k forks | 1 | 574 stars, 129 forks |
