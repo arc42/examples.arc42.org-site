@@ -8,106 +8,119 @@ tagline: Geometry coverage analysis for roboforming process data.
 
 domain: Academia and research
 
+highlights:
+  - section: 9
+    why: thirty-seven short ADRs, grouped by decision area in one table
+  - section: 6
+    why: one analysis run drawn twice, as overview and in full detail
+  - section: 3
+    why: says plainly what the toolkit is not responsible for
+
 main_goal: >-
   Turn tabular roboforming geometry data into reduced representations and
   clusters, find the regions the process has not covered, and make every run
   reproducible enough to compare one pipeline variant against another.
 
-# ---------------------------------------------------------------------------
-# UPCOMING. The arc42 documentation and the ADRs are named on the project's
-# own release page as part of a public release that has not happened yet, so
-# this example is announced rather than written: the dashboard tile is quieted
-# and stamped "Coming soon", and the page below carries no section grid.
-#
-# `decisions:` and `keywords:` are deliberately absent, and scripts/
-# check-system-fields.sh exempts an upcoming system from both. They describe
-# what a documentation demonstrates; nobody has read this one, because it does
-# not exist yet, and filling them in from a project home page would be
-# guessing dressed as a fact.
-#
-# TO PUBLISH: drop `upcoming:`, add the twelve section files, and fill in
-# decisions + keywords from what they actually say. Nothing else changes.
-# ---------------------------------------------------------------------------
-upcoming: true
+decisions:
+  - One YAML config selects every pipeline stage
+  - Stage packages behind a single central runner
+  - Every run writes an immutable artifact folder
 
 technologies:
   - Python
+  - PyTorch
   - HDBSCAN
-  - Docker
 
-scale: Master's thesis · Ruhr-Universität Bochum · source not yet public
+keywords:
+  - adr
+  - runtime-view
+  - building-block
+  - lean
+
+scale: Master's thesis · Ruhr-Universität Bochum · 37 ADRs
 
 order: 100
 
 # ---------------------------------------------------------------------------
-# Provenance. RGCAT is Per Starke's master's thesis project, supervised by Jan
-# Schäfer. Nothing is reproduced here yet — this page describes a project from
-# its public home page and links to it. `licence:` records the licence the
-# release page announces, marked as announced, so it is never mistaken for a
-# licence we have actually seen.
+# Provenance. RGCAT is Per Starke's master's thesis project at Ruhr-Universität
+# Bochum, supervised by Jan Schäfer; the LICENSE names both as copyright
+# holders. Snapshot of docs/arc42/ at commit c4b7b22 (2026-08-09), imported
+# 2026-12 under the MIT licence. The original covers arc42 sections 1, 3, 4,
+# 5, 6 and 9 by the authors' choice; the other six say so in one line.
+# Mermaid diagrams are pre-rendered to PNG; the sources are in _originals/.
 # ---------------------------------------------------------------------------
-attribution: Per Starke, Ruhr-Universität Bochum
+attribution: Per Starke & Jan Schäfer, Ruhr-Universität Bochum
 contributed: true
-licence: MIT (announced)
-licence_url: https://opensource.org/license/mit
-source_url: https://rgcat-toolkit.github.io/
+licence: MIT
+licence_url: https://github.com/Per-Starke/RGCAT-Roboforming-Geometric-Coverage-Analysis-Toolkit/blob/main/LICENSE
+source_url: https://github.com/Per-Starke/RGCAT-Roboforming-Geometric-Coverage-Analysis-Toolkit/tree/main/docs/arc42
+imported: 2026-12
 ---
 
-![RGCAT — a formed sheet-metal surface rendered as a coloured mesh above the
-wordmark](images/rgcat-logo.png)
+![RGCAT logo: a formed sheet-metal surface rendered as a coloured mesh above
+the wordmark](images/rgcat-logo.png)
 
-**RGCAT** — the Roboforming Geometric Coverage Analysis Toolkit — is a Python
-toolkit for *roboforming*, the incremental sheet-forming process in which one
-or more robot arms push a blank into shape along a path instead of pressing it
-in a die. A campaign of such runs produces a table of geometries, and the
-question this toolkit exists to answer is which shapes the campaign has *not*
-made: where the covered region of the geometry space has holes, and which
-candidate geometry would fill the largest one.
+**RGCAT**, the Roboforming Geometric Coverage Analysis Toolkit, is a Python
+toolkit for *roboforming*: incremental sheet forming, in which robot arms push
+a blank into shape along a path instead of pressing it in a die. A campaign of
+such runs produces a table of geometries. RGCAT works out which shapes the
+campaign has not made yet, where the covered region of the geometry space has
+holes, and which candidate geometry would fill the largest of them.
 
-It is being built by **Per Starke** at Ruhr-Universität Bochum as a master's
-thesis, supervised by **Jan Schäfer**.
+**Per Starke** built it as a master's thesis at Ruhr-Universität Bochum,
+supervised by **Jan Schäfer**, and wrote the architecture documentation
+alongside the code. The project has its own
+[home page](https://rgcat-toolkit.github.io/).
 
-## Why it is here before it exists
+## What to read it for
 
-The project's [release page](https://rgcat-toolkit.github.io/) lists what will
-be published with the source code, and two of the items are the reason this
-tile is on the dashboard:
+Section 9 holds thirty-seven ADRs, written as the toolkit grew. The early ones
+are two or three sentences each: status, date, the decision in one line, and
+a short reason. The later ones, for larger decisions such as Optuna tuning
+and the analytical extension evaluation, switch to context, decision and
+consequences. A table at the
+top of the section groups them by decision area, so a reader can find the
+records behind reproducibility or gap analysis without reading all of them.
 
-> - Python source code
-> - Docker and Conda environments
-> - Usage and configuration guides
-> - Pipeline walkthrough
-> - **arc42-based architecture documentation**
-> - **Architecture decision records**
-> - MIT license
+The runtime view draws the same configured analysis run at two levels, a
+grouped overview and a package-level sequence, and then adds a flowchart for
+the representation branch alone. Section 3 lists what RGCAT does not do:
+collect production data, manufacture or measure geometries, or train the
+downstream networks.
 
-The documentation is being written with the system, by the person building it,
-and it is arriving with the first public release rather than after it. What is
-new here is only that the dashboard now has somewhere to say so before the
-chapters exist.
+## Six sections, by choice
 
-## What it does, so far as the project says
+The documentation covers arc42 sections 1, 3, 4, 5, 6 and 9. The authors say
+in their README that the set "intentionally documents only the arc42 sections
+that are most useful for the current project". The other six sections on this
+site say so in one line, and point to the canvases below where they cover the
+same ground.
 
-The pipeline is config-driven — one YAML file selects each stage — and runs in
-nine steps: ingestion of CSV, Parquet or Feather tables; feature expansion into
-flat vectors and z-map features; representation by PCA, VAE or VaDE;
-clustering by KMeans, HDBSCAN or a combination; k-nearest-neighbour coverage
-and sparse-region metrics; gap detection by candidate sampling and ranking;
-reconstruction of a candidate back into the original feature space; an
-analytical before/after evaluation of adding that candidate; and a timestamped
-run folder holding metrics, plots, logs, a config snapshot and a static HTML
-report.
+## Two canvases
 
-Reproducibility is the stated design driver rather than a quality goal added
-afterwards: every run writes the same folder structure so that two pipeline
-variants can be compared on identical outputs. The project is careful to say
-that reconstructed candidates are analytical suggestions, not validated
-process data.
+The project also filled in two arc42 canvases: an Architecture Inception
+Canvas in March 2026 and an Architecture Communication Canvas in August. Both
+are shown as the authors made them.
 
-## When it lands
+![Architecture Inception Canvas for RGCAT, dated 27 March 2026: business case,
+functional overview, quality goals, business context, organisational and
+technical constraints, architectural hypotheses, and technical challenges and
+risks](images/architecture-inception-canvas.webp)
 
-The source repository is not public yet; the software, environments,
-documentation and licence files are to be published together. When the arc42
-chapters appear, they will be reproduced here in full under the MIT licence
-the project announces — the same basis on which
-[docToolchain v4](../doctoolchain-v4/) is hosted.
+![Architecture Communication Canvas for RGCAT, dated 8 August 2026: value
+proposition, key stakeholders, core functions, quality goals, core decisions,
+technologies, business context and module diagrams, and risks and open
+issues](images/architecture-communication-canvas.webp)
+
+## Licence
+
+RGCAT and its documentation are **MIT-licensed**, copyright Per Starke and Jan
+Schäfer. You may copy and adapt these chapters, including into closed
+documentation of your own, as long as the licence notice travels with what you
+take. The notice is in the
+[RGCAT repository](https://github.com/Per-Starke/RGCAT-Roboforming-Geometric-Coverage-Analysis-Toolkit/blob/main/LICENSE).
+The two canvas templates carry their own CC BY-SA 4.0 notice, printed on each
+canvas.
+
+This page reproduces the documentation as of August 2026. The original draws
+its diagrams in Mermaid; they are shown here as rendered images.

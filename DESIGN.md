@@ -257,7 +257,10 @@ hidden — an unwritten example has a place in the order but nothing catalogued.
 And the intro sentence counts announced tiles **separately** (`index.md`),
 because it calls everything it counts "a complete architecture documentation"
 and an announced tile has no sections at all; folding it into the number made
-the page's first claim false.
+the page's first claim false. (Since 2026-12-09 the sentence no longer says
+"complete": RGCAT documents six sections by its authors' choice, so it now
+promises the arc42 structure and says most examples cover all twelve. The
+reason for counting announced tiles separately is unchanged.)
 
 `decisions` and `keywords` are not owed, and `scripts/check-system-fields.sh`
 exempts an upcoming system from both rather than inviting invented ones — but

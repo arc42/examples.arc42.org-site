@@ -1,9 +1,9 @@
-FROM ruby:3.2-slim
+FROM ruby:3.3-slim
 
 LABEL description="examples.arc42.org Jekyll dev image"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      build-essential git libcurl4 \
+      build-essential git libcurl4 libssl-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /tmp/bundle

@@ -64,7 +64,7 @@ recent:
 # and the grid is back to plain `order`.
 featured:
   system: wirschiffendas
-  until: 2026-11-30
+  until: 2027-01-31
   why: >-
     A single author documented six choreographed services in tables you can
     check against the running code. Section 6 gives every REST call between
@@ -91,6 +91,13 @@ featured:
   sections at all. Counting it made the page's first claim false — so the
   landing set is split and the number promises only what is written. It stays
   computed; it never goes stale.
+
+  NOT "COMPLETE" ANY MORE (2026-12-09). RGCAT documents six of the twelve
+  sections by its authors' choice, so "a complete architecture documentation"
+  stopped being true of every tile. The sentence now promises the arc42
+  structure and says most examples cover all twelve, which stays true while
+  selective documentations are the exception. Announced tiles are still left
+  out of the count: they have no sections at all.
 {%- endcomment -%}
 {%- assign landings = site.systems
       | where_exp: 'd', 'd.url contains "/systems/"'
@@ -98,6 +105,7 @@ featured:
       | where_exp: 'd', 'd.tagline' -%}
 {%- assign upcoming = landings | where: 'upcoming', true -%}
 {%- assign example_count = landings.size | minus: upcoming.size -%}
-Each of the {{ example_count }} completed examples below is a **complete
-architecture documentation** of a real system, written along the arc42
-structure. Different domains, different scales, different technologies.
+Each of the {{ example_count }} completed examples below is the **architecture
+documentation** of a real system, written along the arc42 structure; most of
+them cover all twelve sections. Different domains, different scales, different
+technologies.
