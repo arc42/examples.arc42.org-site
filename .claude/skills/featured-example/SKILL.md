@@ -31,8 +31,10 @@ EXAMPLE` comment in `_layouts/home.html`.
    (`wirschiffendas`, not the title). It must be a complete example, not an
    announced one.
 2. **The date.** `until:` is the last day it is shown, `YYYY-MM-DD`. Ask the
-   user if they did not say. The first feature ran about five weeks; when
-   asked for a default, propose the end of the following month.
+   user if they did not say. A feature runs **at least six weeks** (the
+   maintainers' rule since 2026-12-09; the first one ran about five, which
+   was too short). When asked for a default, propose the first month end
+   that is six or more weeks away.
 3. **The sentence.** `why:` is printed after a bold "Our pick." It is the
    maintainers' voice, the same voice as an `/in-the-wild/` note, so the
    *Prose style* and *In the wild: be generous* rules in `CLAUDE.md` apply
