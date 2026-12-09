@@ -36,7 +36,7 @@ make clean        # remove _site and the Docker cache volumes
 make help         # all targets
 ```
 
-The dev image is built from this repo's own `Dockerfile` (Ruby 3.2, gems
+The dev image is built from this repo's own `Dockerfile` (Ruby 3.3, gems
 pinned via `Gemfile.lock`). Run `make install` after editing the `Gemfile`.
 
 > This site's dev server uses port 4230 (not Jekyll's default 4000) so it can
