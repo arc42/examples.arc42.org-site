@@ -15,7 +15,10 @@ order: 1
   documentation has nothing for this section, say so in one line
   ("Not documented in the original.") rather than deleting the file —
   the rail and the stepper expect all twelve, and an honest gap is
-  itself useful to a reader comparing examples.
+  itself useful to a reader comparing examples. Then add
+  `not_in_original: true` to the front matter: the overview draws the
+  section as an absence and /sections/ lists it apart from the documented
+  ones. scripts/check-sections.sh fails a placeholder without the flag.
 
   Images: put them in ../images/ and reference them relatively,
   e.g. ![Context diagram](../images/03-context.png)

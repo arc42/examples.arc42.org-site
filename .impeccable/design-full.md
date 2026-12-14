@@ -973,6 +973,50 @@ the twenty-four outbound links. It also asserts that every `highlights` entry
 names a section its system actually has, because such an entry renders nothing
 at all rather than a dead link.
 
+### Sections the original leaves out
+
+Added 2026-12-14. Every system has twelve section files, because the rail and
+the stepper expect twelve, and where the authors wrote nothing for a section
+the file says so in one line. Those files carry `not_in_original: true` in
+their front matter. Before the flag, such a file looked exactly like a
+documented section everywhere: a reader picking "2 Architecture Constraints"
+from RGCAT's overview landed on one sentence, and `/sections/02/` listed
+RGCAT under "This section in every documentation", which was not true.
+
+The flag changes three places, and none of them hides the file:
+
+- **The overview grid** draws the cell as an absence: dashed edge at the same
+  `--wash-edge`, numeral and name in `--muted`, and the words "not in the
+  original" under the name. The words carry the meaning; the styling agrees
+  with them. The cell still links, because the sentence on the other side
+  often says where the material went (RGCAT's constraints are on its
+  Inception Canvas). "Start reading" goes to the first written section.
+- **The rail** sets the name in italic and `--muted`, dashes the pill on the
+  phone strip, and gives screen readers "(not in the original)". The rail
+  has no room for the visible phrase, so italic is the cue that does not
+  depend on colour.
+- **The cross-section page** leaves the system out of "This section in every
+  documentation" and names it in one sentence after the list, "Left out of
+  the original documentation of …", linked to the system's overview. A
+  flagged section is never a pick.
+
+The wording is "not in the original" and not "missing" or "not documented".
+These are other people's documents, and leaving a section out is often a
+choice the authors made on purpose, as RGCAT's overview says.
+
+`scripts/check-sections.sh` holds the flag to the file in both directions: a
+short file that reads as a placeholder must carry it, a file with more than
+80 words must not, and a highlight may not name a flagged section.
+
+### Blank table rows in imported examples
+
+Also 2026-12-14. HtmlSanityCheck and MaMa-CRM were converted from AsciiDoc,
+and the conversion left a `| | |` line after every table row, 158 blank rows
+in all. `_plugins/empty-table-rows.rb` drops rows whose cells are all empty
+`<td>` at build time, on the `systems` collection only. The authors' Markdown
+stays as imported, so a re-import needs no second clean-up. Header rows are
+not touched.
+
 In the masthead nav since 2026-11-05, as **By Section**, the first item. Until
 then the only way in on this site was a sentence in the home page endnotes,
 below every example tile, and the pages were better known from docs.arc42.org

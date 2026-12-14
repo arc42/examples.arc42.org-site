@@ -7,7 +7,9 @@ An example is **one directory**. Adding one changes nothing outside it.
 - **Complete** documentations — all twelve arc42 sections. Where the original
   has nothing for a section, say so in one line rather than deleting the file.
   The rail and the stepper expect twelve, and an honest gap is itself useful to
-  someone comparing examples.
+  someone comparing examples. Mark such a file with `not_in_original: true` in
+  its front matter, so the overview and the cross-section pages show it as
+  left out; `make check` fails a placeholder that lacks the flag.
 - **Real** systems. Anonymised is fine. A composite is fine too, if it is
   assembled from real projects and its overview page says so in plain words;
   [FotoMaX](https://examples.arc42.org/systems/fotomax/) is one, built from
