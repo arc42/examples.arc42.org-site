@@ -64,18 +64,19 @@ recent:
 # tile has two columns to show it in. Delete the block, or let `until` pass,
 # and the grid is back to plain `order`.
 featured:
-  system: wirschiffendas
-  until: 2027-01-31
+  system: fotomax
+  until: 2027-02-28
   why: >-
-    A single author documented six choreographed services in tables you can
-    check against the running code. Section 6 gives every REST call between
-    services its circuit breaker and fallback, and section 11 traces the
-    technical debt to named microservice anti-patterns.
-  image: images/building-block-view-level2.png
+    Hendrik Lösch follows one kiosk application from monolith to modulith and
+    documents each step. Section 4 draws the migration in four diagrams, and
+    section 9 rates four architecture patterns against the ISO 25010 qualities
+    before scoring two application frameworks in a weighted matrix.
+  image: images/first-module.png
   alt: >-
-    Component diagram of the analysis subsystem. The coordinator starts
-    Fluids, Fluids calls Drivetrain and Mechanical, both feed EMS, and every
-    service exchanges status and results over Kafka.
+    The legacy Wizard, still one block of tangled components, is hosted by a
+    new application frame with a kernel. Beside it sits the first module
+    extracted from it, and the legacy code now calls that module through its
+    interfaces.
 ---
 
 {%- comment -%}
