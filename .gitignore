@@ -6,3 +6,9 @@ _site/
 vendor/
 node_modules/
 .bundle/
+
+# Impeccable design tooling: config.json and design-full.md are shared and
+# committed; the hook cache, the live-mode files and local overrides are not.
+.impeccable/hook.cache.json
+.impeccable/live/
+.impeccable/config.local.json

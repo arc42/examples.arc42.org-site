@@ -71,5 +71,5 @@ the notes are the one voice on a section page that is ours.
 
 - The visual layer (`_sass/_review.scss`, `_includes/review-note.html`,
   `_includes/review-pin.html`) is settled by ADR-0009 and examples'
-  DESIGN.md — pin glyph, amber accent, off-grid offset. Changing it is a
+  `.impeccable/design-full.md` (the full DESIGN.md) — pin glyph, amber accent, off-grid offset. Changing it is a
   design decision, not part of authoring a note.

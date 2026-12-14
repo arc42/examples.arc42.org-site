@@ -122,8 +122,9 @@ precedent status.arc42.org set for its slate.
 
 That is a registered exception, not a local choice: see
 [ADR-0008](https://github.com/arc42/meta.arc42.org/blob/main/adr/0008-examples-owns-a-device-not-a-hue.md)
-in the meta repository, and [DESIGN.md](DESIGN.md) here for the site-local
-system. The family definition lives in
+in the meta repository, and [the design record](.impeccable/design-full.md)
+here for the site-local system (`DESIGN.md` is its map for the Impeccable
+design tooling). The family definition lives in
 [meta.arc42.org](https://github.com/arc42/meta.arc42.org):
 `BRAND.md` (values) and `DESIGN.md` (rules).
 
@@ -141,7 +142,7 @@ republished here — usually for licensing reasons. It is filled from
 those can only be filled in by somebody who read all twelve sections. Nobody has
 done that for these links, so the data file has no field to put in a tile and
 the page is set as a bibliography instead. If you are tempted to unify the two,
-read the "In the wild" section of [DESIGN.md](DESIGN.md) first — the
+read the "In the wild" section of [the design record](.impeccable/design-full.md) first — the
 visual difference is carrying a factual claim.
 
 Adding an entry is one block of YAML and no other change. Contributors supply

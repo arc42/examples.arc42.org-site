@@ -1,0 +1,30 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "_site/in-the-wild/index.html",
+          "_site/index.html",
+          "_site/sections/*/index.html",
+          "_site/systems/*/index.html"
+        ],
+        "createdAt": "2026-12-14T09:28:33.420Z",
+        "reason": "user confirmed 2026-12-14: domain eyebrows, invitation eyebrow, training disclosure and section-number label are deliberate (DESIGN.md)"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "_site/assets/css/style.css",
+          "_site/systems/*/*/index.html"
+        ],
+        "createdAt": "2026-12-14T09:28:33.438Z",
+        "reason": "Agent: the amber strip on .ex-review is the review-note accent defined by ADR-0009 and DESIGN.md (pinned note)"
+      }
+    ]
+  }
+}
