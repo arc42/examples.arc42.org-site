@@ -133,6 +133,18 @@
     overflow-wrap: normal;
   }
 
+  // Code in a table cell is exempt as well (2026-12-14). `anywhere` lets
+  // the auto table layout shrink a column to a single character, because it
+  // lowers the cell's min-content width, and RGCAT's section 5 rendered
+  // `pipelin/e` and `represen/tation`. A table scrolls inside its own box
+  // (`> table` and .ex-tablewrap below), so an identifier wider than the
+  // column widens the table instead of breaking. A broken identifier reads as
+  // a different one.
+  td code,
+  th code {
+    overflow-wrap: normal;
+  }
+
   pre {
     max-width: var(--measure-wide);
     overflow-x: auto;
