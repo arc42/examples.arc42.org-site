@@ -13,6 +13,7 @@ on:
     types: [trainings-updated]   # pushed by trainings.arc42.org-site right after the feed republishes
 permissions:
   contents: write
+  actions: write   # to start pages.yml, see the last step
 jobs:
   refresh:
     if: github.repository == 'arc42/examples.arc42.org-site'
@@ -30,6 +31,7 @@ jobs:
           jq -e '[.courses[].dates[]? | select(.language == null or .start == null or .end == null or .code == null)] | length == 0' /tmp/trainings.json
           jq -e '.generated | type == "string"' /tmp/trainings.json
       - name: Update _data/trainings.json when courses changed
+        id: update
         run: |
           # Store the EXPIRY-FILTERED payload, not the raw fetch. The stored file is
           # what we diff against next run, so a date that merely expires between runs
@@ -51,3 +53,14 @@ jobs:
           git add _data/trainings.json
           git commit -m "chore: refresh training dates from trainings.arc42.org"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # A push made with GITHUB_TOKEN starts no workflow, so the commit above
+      # would sit on main unpublished. workflow_dispatch is the exception to
+      # that rule. Since December 2026 pages.yml deploys the site; before, the
+      # Pages builder picked up every push by itself and this step did not
+      # exist.
+      - name: Deploy the refreshed site
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

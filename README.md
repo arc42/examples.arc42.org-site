@@ -39,6 +39,14 @@ make help         # all targets
 The dev image is built from this repo's own `Dockerfile` (Ruby 3.3, gems
 pinned via `Gemfile.lock`). Run `make install` after editing the `Gemfile`.
 
+## Deployment
+
+`.github/workflows/pages.yml` builds the site, runs the link check and, on
+`main`, deploys the result to GitHub Pages. The repository's Pages source is
+set to "GitHub Actions". Pull requests run the same build without the deploy.
+Until December 2026 GitHub's own Pages builder built the site from `main`;
+it was replaced because it ignores `_plugins/`.
+
 > This site's dev server uses port 4230 (not Jekyll's default 4000) so it can
 > run alongside other arc42 sites' dev servers without a port clash — see
 > `raw/port-assignment.md` in meta.arc42.org for the full assignment. Jekyll

@@ -1,0 +1,68 @@
+name: pages
+
+# Builds the site, checks it, and on main deploys it to GitHub Pages.
+#
+# Until December 2026 GitHub's own Pages builder ("Deploy from a branch")
+# built this site. That builder runs in safe mode and ignores _plugins/, which
+# rules out anything the site wants to do at build time beyond a fixed list of
+# plugins. This workflow replaced it: the Pages source in the repository
+# settings is "GitHub Actions", and nothing reaches examples.arc42.org except
+# through the deploy job below.
+#
+# Two consequences worth knowing:
+#
+# - A pull request runs the same build and link check as main, so what passes
+#   here is what will be published.
+# - Pushes made with GITHUB_TOKEN do not start workflows. The weekly
+#   refresh-trainings.yml commit is such a push, so that workflow dispatches
+#   this one by name after it commits. Rename this file and that call breaks.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time, and never cancel one halfway through.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      JEKYLL_ENV: production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Build
+        run: bundle exec jekyll build
+      - name: Validate internal links and HTML
+        run: bundle exec htmlproofer ./_site --disable-external --allow-hash-href
+      - name: Upload the site for deployment
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
