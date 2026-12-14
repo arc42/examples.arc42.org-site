@@ -145,6 +145,14 @@
     overflow-wrap: normal;
   }
 
+  // The same for plain-text identifiers (G-1, R-001, ADR-12): the hyphen is
+  // a break opportunity, so "G-" and "1" landed on separate lines. The class
+  // is set at build time by _plugins/table-id-cells.rb on cells holding one
+  // short hyphenated token (2026-12-14).
+  td.ex-nobreak {
+    white-space: nowrap;
+  }
+
   pre {
     max-width: var(--measure-wide);
     overflow-x: auto;
