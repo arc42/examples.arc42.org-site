@@ -75,7 +75,9 @@
 
   --wash-calm:   #ecedee;  // --ink on it 11.64:1 · --muted on it 4.77:1
                            //   also the dashboard field — see _dashboard.scss
-  --wash-active: #e1e1e1;  // --ink on it 10.44:1
+  --wash-active: #e1e1e1;  // --ink on it 10.44:1 · --ground-deep 10.99:1
+                           //   --muted on it 4.28:1: FAILS body text, so
+                           //   text on --wash-active is --ink, never --muted
   --wash-hover:  #cccaca;  // --ink on it  8.36:1
   --wash-border: #b8b6b5;  // --ink on it  6.76:1 (borders, not text)
                            //   1.98:1 ON --paper — a hairline, NOT an edge

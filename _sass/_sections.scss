@@ -146,8 +146,28 @@
 // cell's box so the grid does not develop a hole, and loses the affordance so
 // nothing invites a click that does nothing.
 
+// It takes the link cell's whole box (2026-12-14): the padding, the flex
+// row that sets numeral and name on one baseline, the border and the type
+// size live on `.ex-sectiongrid__cell a` in _system.scss, and a cell without
+// an <a> had none of them. Its text sat flush in the top-left corner of the
+// fill, off the baseline of its neighbours. The border stays at --wash-edge
+// so the box is the same size as theirs; it marks no click target here, so
+// it owes no 3:1 (3.12:1 on --wash-active, for the record).
+//
+// The name is --ink, not --muted. --muted measured 4.28:1 on --wash-active,
+// below the 4.5:1 body text needs. The fill and aria-current carry "you are
+// here"; dimming the text was never what said it.
+
 .ex-sectiongrid__cell--current {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
   background: var(--wash-active);
-  color: var(--muted);
+  border: 1px solid var(--wash-edge);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.35;
   cursor: default;
 }
