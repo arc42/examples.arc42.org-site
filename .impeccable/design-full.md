@@ -1017,6 +1017,14 @@ in all. `_plugins/empty-table-rows.rb` drops rows whose cells are all empty
 stays as imported, so a re-import needs no second clean-up. Header rows are
 not touched.
 
+The same reasoning keeps identifiers whole. Requirement and decision tables
+lead with plain-text IDs (G-1, QS-2, R-001, ADR-12), and the hyphen let the
+browser break them into "G-" and "1". `_plugins/table-id-cells.rb` marks a
+cell holding one hyphenated token of at most 16 characters with
+`ex-nobreak`, which `_sass/_content.scss` sets `nowrap`; about 80 cells
+across six examples. A non-breaking hyphen in the source would have done it
+too, but it changes what a reader copies and what search finds.
+
 In the masthead nav since 2026-11-05, as **By Section**, the first item. Until
 then the only way in on this site was a sentence in the home page endnotes,
 below every example tile, and the pages were better known from docs.arc42.org
