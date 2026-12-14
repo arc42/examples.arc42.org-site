@@ -33,9 +33,10 @@ for f in $files; do
   out=$(awk -v file="$f" '
     function report(msg) { print file ":" msg; bad = 1 }
     BEGIN { state = "text" }
+    { sub(/\r$/, "") }
     {
       if (state == "after") {
-        if ($0 !~ /^\{:[ \t]*alt="[^"]*[^" \t][^"]*"[ \t]*\}[ \t]*$/)
+        if ($0 !~ /^ ? ? ?\{:[ \t]*alt="[^"]*[^" \t][^"]*"[ \t]*\}[ \t]*$/)
           report(start ": Mermaid diagram has no alt text; put {: alt=\"...\"} on the line after the closing fence")
         state = "text"
       }
@@ -44,6 +45,9 @@ for f in $files; do
           fence = substr($0, RSTART, RLENGTH); sub(/^ +/, "", fence)
           rest = substr($0, RSTART + RLENGTH)
           start = NR
+          # As in CommonMark, a backtick fence has no backtick after it, so
+          # "``` code ``` in a sentence" opens nothing.
+          if (substr(fence, 1, 1) == "`" && index(rest, "`") > 0) next
           state = (rest ~ /^[ \t]*mermaid[ \t]*$/) ? "mermaid" : "code"
           if (state == "mermaid") n++
         }

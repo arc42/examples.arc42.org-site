@@ -10,12 +10,14 @@
 #     ```
 #     {: alt="Flowchart: a leads to b"}
 #
-# is replaced, before Liquid and kramdown run, by an ordinary Markdown image
-# whose source is an SVG under /assets/mermaid/. The reader's browser gets a
+# is replaced, before Liquid and kramdown run, by an image of an SVG under
+# /assets/mermaid/, linked to the SVG itself. The reader's browser gets a
 # picture and no JavaScript, like every other diagram on the site, and the
 # site's image styling applies unchanged.
 #
-# The alt line is required and must directly follow the closing fence. A
+# A diagram stands at the left margin, as its own block; inside a list item
+# it is not supported. The alt line is required and must directly follow the
+# closing fence, and it is written into the page as escaped text. A
 # diagram without one fails the build, as does a diagram Mermaid cannot
 # render. Both errors name the file and line. scripts/check-mermaid.sh tests
 # the alt rule without a build.
@@ -35,18 +37,21 @@
 # PATH. Chrome comes from $PUPPETEER_EXECUTABLE_PATH, else a local Google
 # Chrome on macOS.
 
+require "cgi"
 require "digest"
 require "fileutils"
 require "json"
 require "open3"
-require "shellwords"
 require "tmpdir"
 
 module ArcExamples
   module Mermaid
-    OPEN_FENCE  = /\A {0,3}(`{3,}|~{3,})\s*mermaid\s*\z/.freeze
-    ANY_FENCE   = /\A {0,3}(`{3,}|~{3,})/.freeze
-    ALT_LINE    = /\A\{:\s*alt="([^"]*)"\s*\}\s*\z/.freeze
+    # As in CommonMark: a backtick fence's info string has no backtick, so
+    # "``` code ``` in a sentence" is not a fence.
+    OPEN_FENCE  = /\A( {0,3})(`{3,}|~{3,})\s*mermaid\s*\z/.freeze
+    ANY_FENCE   = /\A {0,3}(`{3,}(?=[^`]*\z)|~{3,})/.freeze
+    ALT_LINE    = /\A {0,3}\{:\s*alt="([^"]*)"\s*\}\s*\z/.freeze
+    RENDER_TIMEOUT = 300 # seconds; a hung Chrome must not hang the build
     URL_DIR     = "assets/mermaid"
     MAC_CHROME  = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -104,7 +109,7 @@ module ArcExamples
       def line_offset(item)
         file = @site.in_source_dir(relative(item))
         raw = File.exist?(file) ? File.read(file) : ""
-        m = raw.match(/\A---\s*\n.*?\n---\s*\n/m)
+        m = raw.match(/\A---\s*\n(?:.*?\n)?(?:---|\.\.\.)\s*\n/m)
         m ? m[0].count("\n") : 0
       end
 
@@ -116,7 +121,8 @@ module ArcExamples
         while i < lines.length
           line = lines[i]
           if (m = OPEN_FENCE.match(line))
-            fence = m[1]
+            indent = m[1]
+            fence = m[2]
             close = find_close(lines, i + 1, fence)
             start = offset + i + 1
             raise Error, "#{relative(item)}:#{start}: Mermaid block is never closed" unless close
@@ -131,9 +137,13 @@ module ArcExamples
             d = Diagram.new(source, alt_match[1].strip, relative(item), start, key_for(source))
             diagrams << d
             # Linked to itself: a wide sequence diagram is scaled down to the
-            # column, and a click opens it at full size.
+            # column, and a click opens it at full size. Written as HTML, not
+            # Markdown, so that an alt like "Repository<Order>" or one with
+            # Liquid braces in it reaches the page as text. The blank line
+            # after it keeps the next paragraph out of the image's <p>.
             url = "#{@site.baseurl}/#{URL_DIR}/#{d.key}.svg"
-            out << "[![#{escape(d.alt)}](#{url})](#{url})"
+            out << %(#{indent}<a href="#{url}"><img src="#{url}" alt="#{escape(d.alt)}"></a>)
+            out << ""
             i = close + 2
           elsif (m = ANY_FENCE.match(line))
             # Some other fenced block: copy it untouched, so that a Mermaid
@@ -154,8 +164,10 @@ module ArcExamples
         (from...lines.length).find { |j| closing.match?(lines[j]) }
       end
 
+      # HTML-escaped, and Liquid's braces as entities, because Liquid runs on
+      # the page after this rewrite.
       def escape(alt)
-        alt.gsub(/[\\\[\]]/) { |c| "\\#{c}" }
+        CGI.escapeHTML(alt).gsub("{", "&#123;").gsub("}", "&#125;")
       end
 
       def key_for(source)
@@ -204,8 +216,8 @@ module ArcExamples
 
         cmd = [mmdc, "--quiet", "-i", input, "-o", File.join(dir, "out.md"),
                "-e", "svg", "-b", "white", "-c", config_path, "-p", puppeteer]
-        log, status = Open3.capture2e(*cmd)
-        return [false, log] unless status.success?
+        log, status = capture_with_timeout(cmd)
+        return [false, log] unless status&.success?
 
         diagrams.each_with_index do |d, n|
           svg = File.join(dir, "out-#{n + 1}.svg")
@@ -247,6 +259,18 @@ module ArcExamples
           tag.sub(/ style="([^"]*?);?\s*"/) { %( style="#{Regexp.last_match(1)}; font-family: #{font};") }
         else
           tag.sub("<svg", %(<svg style="font-family: #{font};"))
+        end
+      end
+
+      def capture_with_timeout(cmd)
+        Open3.popen2e(*cmd) do |stdin, out, wait|
+          stdin.close
+          reader = Thread.new { out.read }
+          unless wait.join(RENDER_TIMEOUT)
+            Process.kill("KILL", wait.pid) rescue nil
+            return ["mmdc did not finish within #{RENDER_TIMEOUT} s", nil]
+          end
+          [reader.value, wait.value]
         end
       end
 
