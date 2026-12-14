@@ -22,10 +22,17 @@
     {%- for s in sys_sections -%}
     {%- assign is_here = false -%}
     {%- if s.url == page.url -%}{%- assign is_here = true -%}{%- endif -%}
-    <li class="ex-rail__item{% if is_here %} is-current{% endif %}">
+    {%- comment -%}
+      A section the original leaves out (`not_in_original: true`, see
+      _layouts/system.html) is set in italic and muted ink, dashed on the
+      phone strip, and says so in words to a screen reader. Italic is the
+      signal that survives without colour; the rail has no room for the
+      visible phrase the overview grid carries.
+    {%- endcomment -%}
+    <li class="ex-rail__item{% if is_here %} is-current{% endif %}{% if s.not_in_original %} ex-rail__item--absent{% endif %}">
       <a href="{{ s.url | relative_url }}"{% if is_here %} aria-current="page"{% endif %}>
         <span class="ex-rail__num">{{ s.order }}</span>
-        <span class="ex-rail__name">{{ s.title }}</span>
+        <span class="ex-rail__name">{{ s.title }}{% if s.not_in_original %}<span class="ex-sr-only"> (not in the original)</span>{% endif %}</span>
       </a>
     </li>
     {%- endfor -%}

@@ -85,21 +85,36 @@ layout: default
     half-scaffolded directory degrades the same way instead of shipping a
     silent hole.
   {%- endcomment -%}
+  {%- comment -%}
+    SECTIONS THE ORIGINAL LEAVES OUT (2026-12-14). A section file whose
+    front matter says `not_in_original: true` holds only a line saying the
+    authors did not write that section. Until this date its cell looked
+    exactly like a documented one, so a reader picking "2 Architecture
+    Constraints" on RGCAT landed on one sentence. The cell still links,
+    because that sentence often says where the material went instead, but it
+    is drawn as an absence: dashed edge, muted ink, and the words "not in the
+    original" in the cell, which is what makes it readable without colour.
+
+    "Start reading" skips those sections for the same reason. The fallback to
+    the first section covers a system that left out every one, which
+    scripts/check-sections.sh would flag long before it shipped.
+  {%- endcomment -%}
   {%- if sys_sections.size > 0 -%}
+  {%- assign first_written = sys_sections | where_exp: 'd', 'd.not_in_original != true' | first | default: sys_sections.first -%}
   <h2 class="ex-h2" id="sections">The documentation</h2>
   <ol class="ex-sectiongrid">
     {%- for s in sys_sections -%}
-    <li class="ex-sectiongrid__cell">
+    <li class="ex-sectiongrid__cell{% if s.not_in_original %} ex-sectiongrid__cell--absent{% endif %}">
       <a href="{{ s.url | relative_url }}">
         <span class="ex-sectiongrid__num">{{ s.order }}</span>
-        <span class="ex-sectiongrid__name">{{ s.title }}</span>
+        <span class="ex-sectiongrid__name">{{ s.title }}{% if s.not_in_original %} <span class="ex-sectiongrid__absent">not in the original</span>{% endif %}</span>
       </a>
     </li>
     {%- endfor -%}
   </ol>
 
   <p class="ex-startreading">
-    <a class="ex-button" href="{{ sys_sections.first.url | relative_url }}">
+    <a class="ex-button" href="{{ first_written.url | relative_url }}">
       Start reading &rarr;
     </a>
   </p>

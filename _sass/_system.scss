@@ -138,6 +138,29 @@
   }
 
   &__name { flex: 1 1 auto; }
+
+  // A section the original leaves out (`not_in_original: true`, 2026-12-14).
+  // Drawn as an absence rather than hidden: the edge goes dashed at the same
+  // --wash-edge (4.00:1, so the cell still meets 1.4.11 as a click target),
+  // the numeral and name drop to --muted (5.50:1 on --paper, 4.77:1 on the
+  // --wash-calm hover fill), and the phrase below the name says it in words.
+  // The phrase is what carries the meaning; the rest only agrees with it.
+  &__cell--absent a {
+    border-style: dashed;
+    color: var(--muted);
+  }
+
+  &__cell--absent &__num {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  &__absent {
+    display: block;
+    margin-top: var(--s1);
+    font-size: 0.8125rem;
+    font-style: italic;
+  }
 }
 
 .ex-startreading {

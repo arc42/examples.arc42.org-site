@@ -113,6 +113,32 @@ $rail-collapse: 1040px;
   &__item.is-current .ex-rail__num {
     color: var(--ink);
   }
+
+  // A section the original leaves out (`not_in_original: true`, see
+  // _includes/system-rail.html). Italic is the cue that does not depend on
+  // colour; --muted agrees with it at 5.50:1 on --paper. On the --wash-hover
+  // fill --muted falls to about 3.5:1, so hover returns the name to --ink.
+  // When it is the current page, the .is-current rules above win on
+  // specificity and only the italic remains. The numeral stays upright:
+  // Atkinson's italic figures, the slashed zero above all, read as a
+  // different numbering rather than a quieter one.
+  //
+  // `position: relative` anchors the .ex-sr-only phrase inside the link. It
+  // is absolutely positioned, and without a positioned ancestor inside the
+  // phone strip's scroller it escaped the strip's overflow clip and widened
+  // the whole document to the strip's scroll width (1964px at 390, found
+  // 2026-12-14).
+  &__item--absent a {
+    position: relative;
+    color: var(--muted);
+
+    &:hover { color: var(--ink); }
+  }
+
+  &__item--absent &__name,
+  &__item--absent .ex-rail__name {
+    font-style: italic;
+  }
 }
 
 // ---- ≥1040px: a sticky vertical rail ------------------------------------------
@@ -206,6 +232,11 @@ $rail-collapse: 1040px;
 
     &__item.is-current a {
       border-color: var(--ground-deep);
+    }
+
+    // The same absence the overview grid draws: a dashed pill.
+    &__item--absent a {
+      border-style: dashed;
     }
   }
 }

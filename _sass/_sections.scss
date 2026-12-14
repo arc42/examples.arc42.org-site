@@ -140,6 +140,18 @@
   color: var(--muted);
 }
 
+// The documentations whose authors left this section out (2026-12-14, see
+// _layouts/section-index.html). A sentence after the list, not rows in it:
+// they are not "this section in every documentation", and a row of their own
+// would put them back in the list the heading describes. --muted on --paper
+// 5.50:1; the links inside keep --link.
+.ex-syslist__absent {
+  max-width: var(--measure);
+  margin: var(--s4) 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
 // ---- The jump grid's current cell -------------------------------------------
 //
 // Not a link, because it points at the page the reader is on. It keeps the

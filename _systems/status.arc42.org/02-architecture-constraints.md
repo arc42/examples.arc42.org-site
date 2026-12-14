@@ -1,6 +1,7 @@
 ---
 title: Architecture Constraints
 order: 2
+not_in_original: true
 ---
 
 Not documented in the original. The closest thing to a constraint — no

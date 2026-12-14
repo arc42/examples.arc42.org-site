@@ -62,7 +62,7 @@ layout: default
       {%- assign sys_slug = sys.path | remove_first: '_systems/' | split: '/' | first -%}
       {%- assign sec_prefix = '_systems/' | append: sys_slug | append: '/' | append: page.slug | append: '.' -%}
       {%- assign sec = site.systems | where_exp: 'd', 'd.path contains sec_prefix' | first -%}
-      {%- if sec -%}
+      {%- if sec and sec.not_in_original != true -%}
   <li class="ex-pick">
     {%- if sys.domain %}<p class="ex-pick__domain">{{ sys.domain }}</p>{% endif -%}
     <h3 class="ex-pick__title"><a href="{{ sec.url | relative_url }}">{{ sys.title }}</a></h3>
@@ -84,12 +84,40 @@ layout: default
   this page has already chosen the section; landing them one click short of it
   is the thing this whole page family exists to fix.
 {%- endcomment -%}
+{%- comment -%}
+  SECTIONS THE ORIGINAL LEAVES OUT (2026-12-14). A section file flagged
+  `not_in_original: true` holds one line saying its authors did not write
+  this section. Listing it under "This section in every documentation" made
+  the heading untrue and sent readers to that one line, so it is left out of
+  band two and collected into `absent_html` instead: one sentence after the
+  list naming those documentations, each linked to its overview rather than
+  to the placeholder. A flagged section can never be a pick;
+  scripts/check-sections.sh fails the highlight, and band one skips it too.
+{%- endcomment -%}
+{%- capture absent_joined -%}
+  {%- for sys in landings -%}
+    {%- assign sys_slug = sys.path | remove_first: '_systems/' | split: '/' | first -%}
+    {%- assign sec_prefix = '_systems/' | append: sys_slug | append: '/' | append: page.slug | append: '.' -%}
+    {%- assign sec = site.systems | where_exp: 'd', 'd.path contains sec_prefix' | first -%}
+    {%- if sec and sec.not_in_original -%}
+      <a href="{{ sys.url | relative_url }}">{{ sys.title }}</a>@@
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- comment -%} "A", "A and B", "A, B and C": English, not a comma list. {%- endcomment -%}
+{%- assign absent_list = absent_joined | strip | split: '@@' -%}
+{%- assign absent_html = '' -%}
+{%- for a in absent_list -%}
+  {%- if forloop.first -%}{%- assign sep = '' -%}{%- elsif forloop.last -%}{%- assign sep = ' and ' -%}{%- else -%}{%- assign sep = ', ' -%}{%- endif -%}
+  {%- assign absent_html = absent_html | append: sep | append: a -%}
+{%- endfor -%}
+
 {%- capture all_html -%}
   {%- for sys in landings -%}
     {%- assign sys_slug = sys.path | remove_first: '_systems/' | split: '/' | first -%}
     {%- assign sec_prefix = '_systems/' | append: sys_slug | append: '/' | append: page.slug | append: '.' -%}
     {%- assign sec = site.systems | where_exp: 'd', 'd.path contains sec_prefix' | first -%}
-    {%- if sec -%}
+    {%- if sec and sec.not_in_original != true -%}
   <li class="ex-syslist__item">
     <a class="ex-syslist__link" href="{{ sec.url | relative_url }}">{{ sys.title }}</a>
     {%- if sys.domain %}<span class="ex-syslist__domain">{{ sys.domain }}</span>{% endif -%}
@@ -126,12 +154,18 @@ layout: default
   <section class="ex-band" aria-labelledby="ex-all-h">
     <h2 class="ex-h2" id="ex-all-h">This section in every documentation</h2>
     <ul class="ex-syslist">{{ all_html }}</ul>
+    {%- if absent_html != '' %}
+    <p class="ex-syslist__absent">Left out of the original documentation of {{ absent_html }}.</p>
+    {%- endif %}
   </section>
   {%- else -%}
   <div class="ex-note">
     <p><strong>Nothing here yet.</strong> No documented system has written this
     section. See <a href="{{ '/contribute/' | relative_url }}">Contribute</a>.</p>
   </div>
+  {%- if absent_html != '' %}
+  <p class="ex-syslist__absent">Left out of the original documentation of {{ absent_html }}.</p>
+  {%- endif %}
   {%- endif -%}
 
   {%- comment -%}

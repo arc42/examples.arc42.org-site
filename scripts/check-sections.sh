@@ -120,10 +120,96 @@ if [ -n "$highlight_problems" ]; then
   FAILED=1
 fi
 
+
+# ---- 3. `not_in_original:` says what the file says ---------------------------
+#
+# A section file whose authors wrote nothing for it holds one line saying so,
+# and carries `not_in_original: true` (2026-12-14). The flag drops it from
+# "This section in every documentation" on /sections/NN-slug/ and draws its
+# cell on the overview as an absence. Both directions fail silently:
+#
+#   - A placeholder WITHOUT the flag is listed as a documented section again,
+#     which is the finding this flag was introduced to fix.
+#   - The flag on a file WITH content hides real documentation from the
+#     cross-section view, and nothing on the site would show it was missing.
+#
+# "Placeholder" is recognised by the wording the template asks for ("Not
+# documented in the original", "Not part of the original", "the original
+# documentation covers sections 1 to 11", "(tbd)") in a body
+# of at most 60 words. "Content" is a body over 80 words. Between the two is
+# left to judgement.
+#
+# Highlights are checked against the flag too: a pick that points at a
+# placeholder is skipped by the layout, which is the silent kind of wrong.
+
+body_words() {
+  awk 'NR == 1 && /^---[[:space:]]*$/ { infm = 1; next }
+       infm && /^---[[:space:]]*$/ { infm = 0; next }
+       !infm' "$1" | wc -w | tr -d ' '
+}
+
+flag_value() {
+  # The value of `not_in_original:` in the front matter, or nothing.
+  awk 'NR == 1 && /^---[[:space:]]*$/ { infm = 1; next }
+       infm && /^---[[:space:]]*$/ { exit }
+       infm && /^not_in_original:/ { sub(/^not_in_original:[[:space:]]*/, ""); print; exit }' "$1"
+}
+
+absent_problems=$(
+  for f in "$SYS_DIR"/*/[01][0-9]-*.md; do
+    [ -f "$f" ] || continue
+    name=$(basename "$(dirname "$f")")
+    [ "$name" = "_TEMPLATE" ] && continue
+    flag=$(flag_value "$f")
+    words=$(body_words "$f")
+    case "$flag" in
+      ("") if [ "$words" -le 60 ] && awk 'NR > 1' "$f" | grep -qiE 'not (part of|documented in|in) the original|original (documentation )?(covers|has) |has no glossary|\(tbd\)'; then
+            echo "$f|reads as a placeholder ($words words) but has no not_in_original: true"
+          fi ;;
+      (true) if [ "$words" -gt 80 ]; then
+              echo "$f|has not_in_original: true but $words words of content; the flag hides it from /sections/"
+            fi ;;
+      (*) echo "$f|not_in_original: must be true or absent, found '$flag'" ;;
+    esac
+  done
+
+  for f in "$SYS_DIR"/*/index.md; do
+    [ -f "$f" ] || continue
+    name=$(basename "$(dirname "$f")")
+    [ "$name" = "_TEMPLATE" ] && continue
+    for n in $(awk '
+      NR == 1 && /^---[[:space:]]*$/ { infm = 1; next }
+      !infm { next }
+      /^---[[:space:]]*$/ { infm = 0; next }
+      /^highlights:[[:space:]]*$/ { inh = 1; next }
+      inh && /^[a-z_]+:/ { inh = 0 }
+      inh && /^[[:space:]]+-[[:space:]]*section:[[:space:]]*[0-9]+/ {
+        line = $0; sub(/^.*section:[[:space:]]*/, "", line); sub(/[^0-9].*$/, "", line); print line
+      }' "$f"); do
+      for s in "$SYS_DIR/$name/$(printf '%02d' "$n")"-*.md; do
+        if [ -f "$s" ] && [ "$(flag_value "$s")" = "true" ]; then
+          echo "$f|highlights names section $n, which is marked not_in_original"
+        fi
+      done
+    done
+  done
+)
+
+if [ -n "$absent_problems" ]; then
+  echo "check-sections: not_in_original does not match a section file" >&2
+  printf '%s\n' "$absent_problems" | sed -E 's/^([^|]*)\|(.*)$/  \1:\n    \2/' >&2
+  echo "" >&2
+  echo "A section whose original has nothing for it says so in one line and" >&2
+  echo "carries not_in_original: true. Add the flag to a placeholder, or take" >&2
+  echo "it off a section that has real content." >&2
+  FAILED=1
+fi
+
 if [ "$FAILED" -eq 0 ]; then
   count=$(printf '%s\n' "$expected" | wc -l | tr -d ' ')
   picked=$(grep -l '^highlights:' "$SYS_DIR"/*/index.md 2>/dev/null | wc -l | tr -d ' ')
-  echo "check-sections: $count routes matching $TEMPLATE_DIR, and every highlight on $picked systems names a section that exists."
+  absent=$(grep -l '^not_in_original:[[:space:]]*true' "$SYS_DIR"/*/[01][0-9]-*.md 2>/dev/null | wc -l | tr -d ' ')
+  echo "check-sections: $count routes matching $TEMPLATE_DIR, every highlight on $picked systems names a written section, and $absent sections are marked not_in_original."
 fi
 
 exit "$FAILED"
