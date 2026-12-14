@@ -424,10 +424,10 @@ The data is a snapshot. `_data/trainings.json` is the expiry-filtered copy
 of `trainings.arc42.org/api/trainings.json` that
 `.github/workflows/refresh-trainings.yml` commits weekly, on demand, and on
 the `trainings-updated` dispatch the trainings site sends after its feed
-republishes. This site has no build step of its own, GitHub Pages builds it,
-so nothing is fetched at build or run time. Because the workflow stores the
-filtered payload, a date that merely passes changes the file, and that commit
-is what triggers the rebuild that keeps "today" honest. The dispatch is an
+republishes. Nothing is fetched at build or run time. Because the workflow stores the
+filtered payload, a date that merely passes changes the file, and after that
+commit the workflow starts the deploy in `pages.yml` that keeps "today"
+honest. (A push made with the workflow token starts no workflow by itself.) The dispatch is an
 accelerator, never a dependency: if it does not arrive, the weekly run bounds
 staleness at one week, and a failed fetch keeps the last snapshot.
 

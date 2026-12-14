@@ -88,6 +88,18 @@ markdown: kramdown
 kramdown:
   input: GFM
   syntax_highlighter: rouge
+  # Formerly injected by github-pages (its DEFAULTS and OVERRIDES), written
+  # out when the site moved to its own build in December 2026 so that the
+  # HTML stayed byte-identical. Change them as a decision, not as clean-up.
+  hard_wrap: false
+  gfm_quirks: paragraph_end
+  math_engine: mathjax
+  template: ""
+  syntax_highlighter_opts:
+    default_lang: plaintext
+
+# Also from github-pages: publish documents dated in the future.
+future: true
 
 sass:
   sass_dir: _sass

@@ -61,8 +61,8 @@ tiles.
 
 **Markdown is canonical.** Whatever the documentation was written in, the
 Markdown here becomes the source of truth once merged. Examples are snapshots
-and are not synchronised with their originals — which is why the site needs no
-conversion step at build time and runs on plain GitHub Pages.
+and are not synchronised with their originals, so nothing is converted or
+fetched from the originals at build time.
 
 **Keep the arc42 section titles.** Readers navigate by them, and cross-example
 comparison only works if section 5 means section 5 everywhere.
