@@ -1,0 +1,7 @@
+{
+  "theme": "default",
+  "fontFamily": "arial, \"Liberation Sans\", sans-serif",
+  "htmlLabels": false,
+  "flowchart": { "htmlLabels": false },
+  "securityLevel": "strict"
+}

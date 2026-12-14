@@ -39,6 +39,15 @@ make help         # all targets
 The dev image is built from this repo's own `Dockerfile` (Ruby 3.3, gems
 pinned via `Gemfile.lock`). Run `make install` after editing the `Gemfile`.
 
+The image also carries Node, Chromium and `@mermaid-js/mermaid-cli`, pinned
+via `package-lock.json`, because `_plugins/mermaid.rb` renders ```` ```mermaid ````
+blocks to SVG at build time. Rendered SVGs are cached in
+`.jekyll-cache/mermaid/` by content hash, so only new or changed diagrams
+start a browser. After changing `package.json`, run `npm install
+--package-lock-only` and `make build`. To build without Docker, run
+`PUPPETEER_SKIP_DOWNLOAD=true npm ci` first; on macOS the plugin finds a local
+Google Chrome, elsewhere set `PUPPETEER_EXECUTABLE_PATH`.
+
 ## Deployment
 
 `.github/workflows/pages.yml` builds the site, runs the link check and, on

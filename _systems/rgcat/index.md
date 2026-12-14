@@ -47,7 +47,8 @@ order: 100
 # holders. Snapshot of docs/arc42/ at commit c4b7b22 (2026-08-09), imported
 # 2026-12 under the MIT licence. The original covers arc42 sections 1, 3, 4,
 # 5, 6 and 9 by the authors' choice; the other six say so in one line.
-# Mermaid diagrams are pre-rendered to PNG; the sources are in _originals/.
+# The Mermaid blocks are kept as in the original and rendered to SVG by the
+# build (_plugins/mermaid.rb); the alt lines after them are ours.
 # ---------------------------------------------------------------------------
 attribution: Per Starke & Jan Schäfer, Ruhr-Universität Bochum
 contributed: true

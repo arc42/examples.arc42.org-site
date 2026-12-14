@@ -1,0 +1,8 @@
+{
+  "name": "examples-arc42-org-site",
+  "private": true,
+  "description": "Build-time tooling only: renders Mermaid diagrams to SVG for _plugins/mermaid.rb. Nothing here is shipped to the browser.",
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "11.17.1"
+  }
+}

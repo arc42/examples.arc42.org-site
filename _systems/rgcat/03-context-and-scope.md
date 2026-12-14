@@ -18,7 +18,44 @@ It is not responsible for:
 
 The following diagram shows the business context of `rgcat`.
 
-![Business context: the researcher, local filesystem, geometry datasets, configuration files and optional model checkpoints around RGCAT, which hands candidate geometries to the database extension workflow](../images/03-business-context.png)
+```mermaid
+%%{init: {"flowchart": {"curve": "linear", "nodeSpacing": 42, "rankSpacing": 72}}}%%
+flowchart TB
+    subgraph MAIN_CONTEXT[" "]
+        direction LR
+        R["Researcher"]
+        FS["Local filesystem"]
+        D["Geometry datasets"]
+        C["Configuration files"]
+        M["Optional model checkpoints"]
+        S["RGCAT<br/>Local, configuration driven<br/>analysis toolkit"]
+        X["Database extension workflow"]
+
+        R <-->|"run request and results"| S
+        FS <-->|"files and artifacts"| S
+        D -->|"geometry data"| S
+        C <-->|"settings and snapshot"| S
+        M <-->|"model state"| S
+        S -->|"candidate geometries"| X
+    end
+
+    subgraph LEGEND_CONTEXT["Arrow legend"]
+        L["A → B: transfer from A to B<br/>A ↔ B: transfer in both directions<br/>Arrows do not show runtime order"]
+    end
+
+    MAIN_CONTEXT ~~~ LEGEND_CONTEXT
+
+    classDef system fill:#d1d5db,stroke:#374151,color:#111827,stroke-width:1.6px
+    classDef neighbor fill:#e5e7eb,stroke:#4b5563,color:#111827,stroke-width:1.2px
+    classDef legend fill:#f3f4f6,stroke:#6b7280,color:#111827,stroke-width:1.2px
+    class S system
+    class R,FS,D,C,M,X neighbor
+    class L legend
+    style MAIN_CONTEXT fill:transparent,stroke:transparent
+    style LEGEND_CONTEXT fill:#f7f7f7,stroke:#6b7280,color:#111827,stroke-width:1.2px
+    linkStyle 0,1,2,3,4,5 stroke:#4b5563,stroke-width:1.3px
+```
+{: alt="Business context: the researcher, local filesystem, geometry datasets, configuration files and optional model checkpoints around RGCAT, which hands candidate geometries to the database extension workflow"}
 
 The business communication partners are summarized below.
 
@@ -35,7 +72,15 @@ The business communication partners are summarized below.
 
 The following diagram shows the main technical interfaces of `rgcat`.
 
-![Technical context: the researcher calls RGCAT from a terminal or IDE; RGCAT reads and writes the local filesystem, runs in a Python or Conda environment and computes tensors on CPU, CUDA or MPS](../images/03-technical-context.png)
+```mermaid
+flowchart LR
+    A["Researcher via terminal or IDE"] -->|"CLI call:\npython -m main --config ... "| B["RGCAT"]
+    C["Local filesystem"] <-->|"datasets, YAML configs,\ncheckpoints, run artifacts"| B
+    D["Python / Conda environment"] -->|"runtime and libraries"| B
+    B -->|"plots, metrics, logs,\nconfig snapshots"| C
+    B -->|"tensor computation for VAE and VaDE"| E["CPU / CUDA / MPS"]
+```
+{: alt="Technical context: the researcher calls RGCAT from a terminal or IDE; RGCAT reads and writes the local filesystem, runs in a Python or Conda environment and computes tensors on CPU, CUDA or MPS"}
 
 The technical interfaces are summarized below.
 

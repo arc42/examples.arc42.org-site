@@ -122,6 +122,9 @@ exclude:
   - .dockerignore
   - Makefile
   - scripts
+  - node_modules
+  - package.json
+  - package-lock.json
   - .gitignore
   - vendor
 
