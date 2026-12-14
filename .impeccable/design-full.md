@@ -864,6 +864,23 @@ It is measured, not estimated, and it is not the rail's number;
 Below the rail breakpoint the rail becomes a horizontal scrolling strip rather
 than disappearing: a twelve-part document must stay navigable on a phone.
 
+Two things keep the strip useful past section 2 (2026-12-14, critique F4 and
+F20):
+
+- **It opens at the section being read.** `assets/js/rail.js` sets the
+  strip's own scroll position once on load, to the pill before the current
+  one when both fit and to the current one otherwise. It never scrolls the
+  page and does not animate. The strip snaps pills to 32px from its edge
+  (`scroll-padding-left`), so a sliver of the earlier pill always shows that
+  the strip continues to the left. Without JavaScript the strip opens at
+  section 1, as before. The same script brings the current item into view
+  in the desktop rail when a short window makes that column scroll.
+- **The end of the page leads back to it.** Below 1040px the masthead is not
+  sticky and the strip is at the top of a page that can run to 9,000px on a
+  phone, so the stepper carries a third row, "All sections of RGCAT ↑",
+  linking to `#ex-rail`. It is hidden from 1040px, where the rail is a sticky
+  column and always in view.
+
 ## Open decision: colour on tiles
 
 Tiles are currently **neutral**, and the domain is carried as text. This was a
@@ -1033,6 +1050,10 @@ the corpus; In the Wild links to other people's sites, and Contribute and About
 are about this one. The label names the axis rather than the thing: on a system
 page the rail already lists that document's twelve sections, and a nav item
 called "Sections" would read as those.
+
+Since 2026-12-14 the item is marked on the twelve pages under `/sections/` as
+well, with `aria-current="true"` there and `"page"` on `/sections/` itself.
+Before, the exact-URL test left those pages with no current item at all.
 
 The layout consequence the deferral anticipated was the masthead breakpoint.
 A fourth item moved it from 940px to 1020px. Between those widths the bar

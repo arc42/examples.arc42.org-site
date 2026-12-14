@@ -476,7 +476,10 @@
 
     // "You are here" is marked by weight AND an underline, not by colour
     // alone — the same rule that governs the rest of the site.
-    &[aria-current="page"] {
+    // "true" is "By Section" on the twelve /sections/NN/ pages
+    // (_includes/masthead.html).
+    &[aria-current="page"],
+    &[aria-current="true"] {
       color: var(--tint);
       font-weight: 700;
       text-decoration: underline;

@@ -182,6 +182,10 @@ $rail-collapse: 1040px;
 // ---- <1040px: a horizontal strip ----------------------------------------------
 @media (max-width: #{$rail-collapse - 1px}) {
   .ex-rail {
+    // Target of "All sections ↑" at the foot of the page (stepper.html).
+    // Between 1020px and 1040px the masthead is sticky and would cover it.
+    scroll-margin-top: calc(var(--bar-h) + var(--spine-h) + var(--s4));
+
     margin-bottom: var(--s6);
     padding-bottom: var(--s2);
     border-bottom: 1px solid var(--hairline);
@@ -196,6 +200,11 @@ $rail-collapse: 1040px;
       scrollbar-width: thin;
       padding-bottom: var(--s2);
       scroll-snap-type: x proximity;
+      // Snap a pill to 32px from the edge, not to the edge itself, so about
+      // 20px of the pill before it stays in view: the strip shows there is
+      // more to the left. Matters most on load, when assets/js/rail.js has
+      // scrolled to the current section (2026-12-14).
+      scroll-padding-left: var(--s6);
     }
 
     &__item {

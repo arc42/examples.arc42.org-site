@@ -85,9 +85,17 @@
       more of the same thing, and they are not, because nobody here has read
       them end to end. See _pages/in-the-wild.md.
     {%- endcomment -%}
+    {%- comment -%}
+      "By Section" is current on /sections/ AND on the twelve pages under it
+      (2026-12-14, critique F3). Until then it matched the exact URL only, so
+      on /sections/05-building-block-view/ no item was marked at all. On the
+      child pages the value is "true", not "page": the link leads to their
+      parent, and "page" would tell a screen reader it leads to this page.
+    {%- endcomment -%}
+    {%- assign url_head = page.url | slice: 0, 10 -%}
     <nav class="ex-nav" aria-label="Main">
       <ul class="ex-nav__list">
-        <li><a href="{{ '/sections/' | relative_url }}"{% if page.url == '/sections/' %} aria-current="page"{% endif %}>By Section</a></li>
+        <li><a href="{{ '/sections/' | relative_url }}"{% if page.url == '/sections/' %} aria-current="page"{% elsif url_head == '/sections/' %} aria-current="true"{% endif %}>By Section</a></li>
         <li><a href="{{ '/in-the-wild/' | relative_url }}"{% if page.url == '/in-the-wild/' %} aria-current="page"{% endif %}>In the Wild</a></li>
         <li><a href="{{ '/contribute/' | relative_url }}"{% if page.url == '/contribute/' %} aria-current="page"{% endif %}>Contribute</a></li>
         <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
