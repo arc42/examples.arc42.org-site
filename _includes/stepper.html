@@ -42,5 +42,17 @@
     </a>
     {%- endif -%}
   </div>
+
+  {%- comment -%}
+    Back to the section list (2026-12-14, critique F20). Below 1040px the
+    rail is a strip at the TOP of the page and the masthead is not sticky,
+    so at the end of a section that runs to 6,000–9,000px on a phone the
+    only ways on were Previous and Next. Shown only at those widths
+    (_sass/_chrome.scss); on the wide layout the rail is a sticky column
+    and always in view.
+  {%- endcomment -%}
+  <p class="ex-stepper__all">
+    <a href="#ex-rail">All sections of {{ sys.title | default: sys_slug }} &uarr;</a>
+  </p>
 </nav>
 {%- endif -%}

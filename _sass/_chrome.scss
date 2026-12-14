@@ -71,6 +71,29 @@
     line-height: 1.3;
   }
 
+  // The way back to the section strip (_includes/stepper.html). A full row
+  // under Previous and Next, in link ink rather than the label serif: it is
+  // a route, not a destination. The padding matches .ex-stepper__link so the
+  // three texts share a left edge, and 44px keeps it a comfortable target.
+  &__all {
+    grid-column: 1 / -1;
+    margin: 0;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--s3);
+      font-size: 0.9375rem;
+      color: var(--link);
+    }
+  }
+
+  // The rail is a sticky column at this width and never out of view.
+  @media (min-width: $rail-collapse) {
+    &__all { display: none; }
+  }
+
   // Two prev/next blocks side by side stop being readable well before the
   // rail breakpoint — each gets roughly half of an already narrow column.
   @media (max-width: 34rem) {

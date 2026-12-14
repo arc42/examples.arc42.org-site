@@ -13,7 +13,7 @@
   Presentation belongs in CSS; `open` is state, and state cannot be
   responsive.
 {%- endcomment -%}
-<nav class="ex-rail" aria-labelledby="ex-rail-title">
+<nav class="ex-rail" id="ex-rail" aria-labelledby="ex-rail-title">
   <p class="ex-rail__systitle" id="ex-rail-title">
     <a href="{{ sys_url | relative_url }}">{{ sys.title | default: sys_slug }}</a>
   </p>
