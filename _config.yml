@@ -122,6 +122,12 @@ exclude:
   - .dockerignore
   - Makefile
   - scripts
+  - node_modules
+  # The Mermaid SVG cache. Jekyll 3's watcher does not skip it by itself, so
+  # each newly rendered diagram would start a second regeneration.
+  - .jekyll-cache
+  - package.json
+  - package-lock.json
   - .gitignore
   - vendor
 

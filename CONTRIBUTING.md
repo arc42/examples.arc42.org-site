@@ -53,6 +53,11 @@ tiles.
    see the field-by-field comments in the template.
 4. Write the twelve sections.
    - Images → `images/`, referenced relatively: `![Context](../images/03-context.png)`
+   - Mermaid diagrams can stay as ```` ```mermaid ```` blocks. The build
+     renders them to SVG images, so readers get a picture and no script. Put
+     the alt text on the line straight after the closing fence:
+     `{: alt="Business context: the researcher, the filesystem, ..."}`.
+     A diagram without it, or one Mermaid cannot parse, fails the build.
    - Anything you converted from (AsciiDoc, PlantUML, drawio) → `_originals/`
 5. `make dev`, look at it, `make check && make check-links`.
 6. Open a pull request.
@@ -88,6 +93,7 @@ underscore in any directory or file you want published — Jekyll skips those.
 - [ ] `attribution`, `licence`, `source_url` present and correct
 - [ ] A composite of several real projects says so on its overview page
 - [ ] Images in the system's own `images/`, referenced relatively
+- [ ] Every Mermaid block has an alt line that says what the diagram shows
 - [ ] Source material in `_originals/` (underscore intact)
 - [ ] `make check` and `make check-links` pass
 - [ ] No file outside `_systems/<slug>/` changed

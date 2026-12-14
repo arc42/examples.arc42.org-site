@@ -42,7 +42,29 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
+      # Mermaid is rendered at build time (_plugins/mermaid.rb) with the
+      # runner's own Google Chrome, so Puppeteer downloads no browser.
+      # Liberation Sans stands in for Arial when labels are laid out; Chrome's
+      # package pulls it in, and the check makes a missing font fail loudly
+      # rather than produce labels that overflow their boxes.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install mermaid-cli
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: npm ci --no-audit --no-fund
+      - name: Liberation Sans is installed
+        run: fc-list | grep -q "Liberation Sans"
+      - uses: actions/cache@v6
+        with:
+          path: .jekyll-cache/mermaid
+          key: mermaid-${{ hashFiles('_plugins/mermaid*', 'package-lock.json', '_systems/**/*.md', '_pages/**/*.md') }}
+          restore-keys: mermaid-
       - name: Build
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
         run: bundle exec jekyll build
       - name: Validate internal links and HTML
         run: bundle exec htmlproofer ./_site --disable-external --allow-hash-href
