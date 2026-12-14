@@ -12,12 +12,13 @@ title: Architecture examples
 # Liquid runs in here. The In the Wild link is therefore a plain root path
 # rather than `relative_url`; `baseurl` is empty in _config.yml, and
 # `make check-links` fails the build if that ever stops being true.
+#
+# The first endnote used to send readers to the twelve section pages. It was
+# the only way in until "By Section" joined the masthead nav on 2026-11-05,
+# and it was dropped on 2026-12-14 as a duplicate of that nav item. The two
+# that remain point where the nav does not (docs.arc42.org), or say why a
+# destination exists (In the Wild).
 endnotes: >-
-  Reading for one arc42 section rather than for one system? Every section has
-  a page of its own, gathering that section from each documentation here:
-  [the twelve sections](/sections/).
-
-
   Looking for short, section-sized illustrations instead? Those live with the
   template documentation at [docs.arc42.org](https://docs.arc42.org).
 
