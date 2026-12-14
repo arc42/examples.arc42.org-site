@@ -130,6 +130,9 @@ exclude:
   - package-lock.json
   - .gitignore
   - vendor
+  # Maintainers' working notes, not content.
+  - TODO.md
+  - TODOs
 
   # Per-system source material (.graffle, .xmind, PlantUML, the original
   # .adoc) kept for provenance but never published.
