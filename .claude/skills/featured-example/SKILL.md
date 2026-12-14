@@ -6,7 +6,8 @@ description: Change, extend, or retire the featured example on the examples.arc4
 # The featured example
 
 One system, chosen by a maintainer, is moved to the head of the dashboard
-grid until a date passes. Rationale and constraints: `DESIGN.md`, section
+grid until a date passes. Rationale and constraints: `.impeccable/design-full.md` (the full
+DESIGN.md), section
 *Recently added and featured*. Mechanics: the comment block above
 `featured:` in the front matter of `index.md`, and the `THE FEATURED
 EXAMPLE` comment in `_layouts/home.html`.

@@ -1,8 +1,10 @@
 # CLAUDE.md
 
 Instructions for agents working in this repository. The design rules live in
-`DESIGN.md` and in the schema headers of the files under `_data/`; read those
-before changing anything they cover.
+`.impeccable/design-full.md` and in the schema headers of the files under
+`_data/`; read those before changing anything they cover. `DESIGN.md` is a
+short map of that file for the Impeccable design tooling, and references to
+"DESIGN.md" or its sections anywhere in the repository mean the full file.
 
 ## Prose style
 
